@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pa-stack — Tools &amp; Projects</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0f0f13;
+            --surface: #1a1a24;
+            --surface-hover: #24243a;
+            --border: #2a2a3d;
+            --text: #e2e2ef;
+            --text-muted: #8888a8;
+            --accent: #7c5cfc;
+            --accent-glow: rgba(124, 92, 252, .35);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── hero / header ── */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            background:
+                radial-gradient(ellipse 70% 50% at 50% 0%, var(--accent-glow), transparent);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.25rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: .5rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ── project grid ── */
+        .projects {
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+            padding: 2rem 1.75rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform .2s, box-shadow .3s, border-color .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--accent);
+            display: grid;
+            place-items: center;
+            font-size: 1.5rem;
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: .925rem;
+            line-height: 1.55;
+        }
+
+        .card .arrow {
+            margin-top: auto;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: .9rem;
+            display: flex;
+            align-items: center;
+            gap: .35rem;
+            transition: gap .2s;
+        }
+
+        .card:hover .arrow {
+            gap: .6rem;
+        }
+
+        /* ── footer ── */
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: .8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>Pa-stack</h1>
+        <p>A collection of community tools and utilities for gaming &amp; beyond.</p>
+    </section>
+
+    <section class="projects">
+        <a href="./mayhem/index.html" class="card">
+            <div class="card-icon">⚔️</div>
+            <h2>MayhemTool</h2>
+            <p>ARAM Mayhem champion browser — explore champion stats, builds, and balance changes at a glance.</p>
+            <span class="arrow">Open tool &#8594;</span>
+        </a>
+    </section>
+
+    <footer>
+        &copy; 2026 Pa-stack &middot;
+        <a href="https://github.com/Pa-stack" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+
+</body>
+</html>
